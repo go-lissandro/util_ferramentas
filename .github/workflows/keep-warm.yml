@@ -1,0 +1,29 @@
+name: Keep-warm (janela 05h-22h BRT)
+
+# Mantem o servico do Render acordado apenas na janela 05:00-22:00 (horario de
+# Sao Paulo), para economizar as ~750h/mes do plano gratuito. De madrugada o
+# site dorme sozinho e sobra orcamento para outros projetos.
+#
+# REFORCO: o principal e o Uptime Kuma. O agendador do GitHub Actions pode
+# atrasar bastante sob carga, entao este workflow e so um backup.
+
+on:
+  schedule:
+    # Cron em UTC. BRT = UTC-3, logo 05:00-22:00 BRT = 08:00 UTC ate 01:00 UTC.
+    # Pinga a cada 10 min nas horas UTC 0-1 e 8-23 (fora disso, deixa dormir).
+    - cron: "*/10 0-1,8-23 * * *"
+  workflow_dispatch: {}
+
+jobs:
+  ping:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Acorda o servico no Render
+        run: |
+          URL="https://util-ferramentas.onrender.com/"
+          # O "|| true" evita e-mail de falha quando o site esta acordando.
+          if curl -fsS --max-time 90 "$URL" -o /dev/null; then
+            echo "ok: o servico respondeu."
+          else
+            echo "aviso: nao respondeu a tempo (pode estar acordando do sono)."
+          fi
