@@ -161,3 +161,11 @@ cd apps/app1-dashboard && npm install && npm run dev
 # 4. Seed admin
 cd gateway && node ../scripts/seed-admin.js
 ```
+
+## Autor
+
+Projeto de **Lissandro Miranda Rocha**, desenvolvedor full stack em Belo Horizonte.
+
+- Página do projeto: [Útil Ferramentas — Lissandro Miranda Rocha](https://go-lissandro.github.io/projetos/util-ferramentas/)
+- Portfólio: [Lissandro Miranda Rocha](https://go-lissandro.github.io/)
+- LinkedIn: [lissandro-miranda-rocha](https://www.linkedin.com/in/lissandro-miranda-rocha)
