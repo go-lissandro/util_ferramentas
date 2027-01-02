@@ -454,7 +454,6 @@ seoRouter.get('/', (_req, res) => {
       applicationCategory: 'UtilitiesApplication',
       operatingSystem: 'Web',
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'BRL' },
-      aggregateRating: { '@type': 'AggregateRating', ratingValue: '4.8', ratingCount: '142' },
       description: 'Baixe vídeos do YouTube, Instagram, TikTok e mais de 1000 sites. Gratuito, sem cadastro.',
       url: `${SITE_URL}/app4`,
     },
