@@ -5,6 +5,17 @@ export const seoRouter = Router();
 const SITE_URL  = (process.env.SITE_URL  || 'https://util-ferramentas.onrender.com').replace(/\/$/, '');
 const SITE_NAME = process.env.SITE_NAME  || 'Util Ferramentas';
 const YEAR      = new Date().getFullYear();
+const AUTHOR_NAME = 'Lissandro Miranda Rocha';
+const AUTHOR_URL  = 'https://go-lissandro.github.io/';
+// Autor do site, usado nos dados estruturados (schema.org)
+const AUTHOR = {
+  '@type': 'Person',
+  name: AUTHOR_NAME,
+  alternateName: 'Lissandro Rocha',
+  jobTitle: 'Desenvolvedor Full Stack',
+  url: AUTHOR_URL,
+  sameAs: ['https://github.com/go-lissandro', 'https://www.linkedin.com/in/lissandro-miranda-rocha'],
+};
 const OG_IMAGE  = `${SITE_URL}/og-image.png`; // serve via static or CDN
 
 // ── Cache headers helper ───────────────────────────────────
@@ -101,6 +112,7 @@ footer{background:rgba(17,17,24,.8);backdrop-filter:blur(12px);border-top:1px so
 .footer-links{display:flex;flex-wrap:wrap;gap:.375rem 1rem;justify-content:center;margin-bottom:.875rem}
 footer a{color:var(--mut);font-size:.82rem}footer a:hover{color:var(--txt);text-decoration:none}
 footer p{font-size:.78rem;color:var(--mut);opacity:.7}
+footer .credit{opacity:1;margin-top:.375rem}footer .credit a{color:var(--txt);text-decoration:underline;text-underline-offset:2px}
 .hero-glow{background:var(--glow)}
 .gradient-text{background:var(--grad);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .fade-up{animation:seoFadeUp .5s ease both}
@@ -216,6 +228,7 @@ function page(opts: {
 <!-- Primary SEO -->
 <title>${safeTitle}</title>
 <meta name="description" content="${safeDesc}"/>
+<meta name="author" content="${AUTHOR_NAME}"/>
 <meta name="robots" content="index,follow,max-snippet:-1,max-image-preview:large,max-video-preview:-1"/>
 <link rel="canonical" href="${opts.canonical}"/>
 ${SC_TOKEN ? `<meta name="google-site-verification" content="${SC_TOKEN}"/>` : ''}
@@ -315,6 +328,7 @@ ${ADSENSE_ID ? `<script async src="https://pagead2.googlesyndication.com/pagead/
       <a href="/app1">Entrar</a>
     </nav>
     <p>&copy; ${YEAR} ${SITE_NAME}. Ferramentas online gratuitas.</p>
+    <p class="credit">Desenvolvido por <a href="${AUTHOR_URL}" rel="author">${AUTHOR_NAME}</a></p>
   </div>
 </footer>
 
@@ -421,6 +435,7 @@ seoRouter.get('/', (_req, res) => {
       url: SITE_URL,
       logo: { '@type': 'ImageObject', url: OG_IMAGE },
       sameAs: [SITE_URL],
+      founder: AUTHOR,
     },
     {
       '@context': 'https://schema.org',
@@ -594,7 +609,7 @@ seoRouter.get('/como-baixar-videos', (_req, res) => {
       '@type': 'Article',
       headline: 'Como Baixar Vídeos Online Grátis — Guia Completo 2024',
       description: 'Aprenda a salvar vídeos do YouTube, Instagram e TikTok sem instalar programas. Guia passo a passo.',
-      author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+      author: AUTHOR,
       publisher: { '@type': 'Organization', name: SITE_NAME, logo: { '@type': 'ImageObject', url: OG_IMAGE } },
       datePublished: '2024-01-01',
       dateModified: new Date().toISOString().split('T')[0],
@@ -768,7 +783,7 @@ seoRouter.get('/converter-mp3', (_req, res) => {
       '@context': 'https://schema.org',
       '@type': 'Article',
       headline: 'Como Converter Vídeo para MP3 Online Grátis',
-      author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+      author: AUTHOR,
       publisher: { '@type': 'Organization', name: SITE_NAME, logo: { '@type': 'ImageObject', url: OG_IMAGE } },
       datePublished: '2024-01-01',
       dateModified: new Date().toISOString().split('T')[0],
@@ -921,7 +936,7 @@ seoRouter.get('/encurtar-links', (_req, res) => {
       '@context': 'https://schema.org',
       '@type': 'Article',
       headline: 'Encurtador de Links com Analytics — O que é e como usar',
-      author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+      author: AUTHOR,
       publisher: { '@type': 'Organization', name: SITE_NAME, logo: { '@type': 'ImageObject', url: OG_IMAGE } },
       datePublished: '2024-01-01',
       dateModified: new Date().toISOString().split('T')[0],
@@ -1029,7 +1044,7 @@ seoRouter.get('/converter-json-excel', (_req, res) => {
       '@context': 'https://schema.org',
       '@type': 'Article',
       headline: 'Conversor JSON para Excel Online Gratuito — Como Usar',
-      author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+      author: AUTHOR,
       publisher: { '@type': 'Organization', name: SITE_NAME, logo: { '@type': 'ImageObject', url: OG_IMAGE } },
       datePublished: '2024-01-01',
       dateModified: new Date().toISOString().split('T')[0],
@@ -1218,6 +1233,9 @@ seoRouter.get('/sobre', (_req, res) => {
   <div class="card"><div class="icon">${ico('database', 22)}</div><h3>Gerenciador de Dados</h3><p>Estruturas dinâmicas sem código. Pro.</p></div>
 </div>
 
+<h2>Quem desenvolve</h2>
+<p>O Util Ferramentas é criado e mantido por <strong>${AUTHOR_NAME}</strong>, desenvolvedor full stack em Belo Horizonte. A plataforma usa Node.js, TypeScript, React e PostgreSQL. Conheça <a href="${AUTHOR_URL}projetos/util-ferramentas/">como ela foi construída</a>, <a href="${AUTHOR_URL}projetos/">outros projetos</a> e o <a href="https://www.linkedin.com/in/lissandro-miranda-rocha" rel="noopener">perfil no LinkedIn</a>.</p>
+
 <h2>Planos</h2>
 <p><strong>Gratuito:</strong> Download de vídeos (App4) e conversor JSON↔Excel (App5) são completamente gratuitos, sem limite de uso e sem cadastro obrigatório.</p>
 <p><strong><a href="/checkout.html">Plano Pro</a> — R$29,90/mês:</strong> Adiciona o encurtador de links com analytics, QR code e data de expiração, além do gerenciador de dados dinâmicos para organizar qualquer tipo de informação.</p>
@@ -1379,7 +1397,7 @@ seoRouter.get('/link-na-bio', (_req, res) => {
       '@context': 'https://schema.org',
       '@type': 'Article',
       headline: 'Link na Bio: o que é e como criar sua página gratuita',
-      author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+      author: AUTHOR,
       publisher: { '@type': 'Organization', name: SITE_NAME, logo: { '@type': 'ImageObject', url: OG_IMAGE } },
       datePublished: '2024-01-01',
       dateModified: new Date().toISOString().split('T')[0],
@@ -1542,7 +1560,7 @@ seoRouter.get('/rastreador-de-habitos', (_req, res) => {
       '@context': 'https://schema.org',
       '@type': 'Article',
       headline: 'Rastreador de Hábitos Online Gratuito — Construa Consistência',
-      author: { '@type': 'Organization', name: SITE_NAME, url: SITE_URL },
+      author: AUTHOR,
       publisher: { '@type': 'Organization', name: SITE_NAME, logo: { '@type': 'ImageObject', url: OG_IMAGE } },
       datePublished: '2024-01-01',
       dateModified: new Date().toISOString().split('T')[0],
@@ -1672,7 +1690,7 @@ seoRouter.get('/rastreador-de-habitos', (_req, res) => {
 seoRouter.get('/gerador-qr-code', (_req, res) => {
   setHtmlHeaders(res);
   const schema = [
-    { '@context':'https://schema.org','@type':'Article', headline:'Gerador de QR Code Online Grátis — URL, PIX, Wi-Fi e Contato', author:{name:SITE_NAME,url:SITE_URL}, publisher:{name:SITE_NAME,logo:{url:OG_IMAGE}}, datePublished:'2024-01-01', dateModified:new Date().toISOString().split('T')[0] },
+    { '@context':'https://schema.org','@type':'Article', headline:'Gerador de QR Code Online Grátis — URL, PIX, Wi-Fi e Contato', author:AUTHOR, publisher:{name:SITE_NAME,logo:{url:OG_IMAGE}}, datePublished:'2024-01-01', dateModified:new Date().toISOString().split('T')[0] },
     { '@context':'https://schema.org','@type':'BreadcrumbList', itemListElement:[{position:1,name:'Início',item:SITE_URL},{position:2,name:'Gerador de QR Code',item:`${SITE_URL}/gerador-qr-code`}] },
     { '@context':'https://schema.org','@type':'SoftwareApplication', name:'Gerador de QR Code Online', applicationCategory:'UtilitiesApplication', operatingSystem:'Web', offers:{price:'0',priceCurrency:'BRL'}, url:`${SITE_URL}/app8` },
     { '@context':'https://schema.org','@type':'FAQPage', mainEntity:[
@@ -1754,7 +1772,7 @@ seoRouter.get('/gerador-qr-code', (_req, res) => {
 seoRouter.get('/editor-imagens', (_req, res) => {
   setHtmlHeaders(res);
   const schema = [
-    { '@context':'https://schema.org','@type':'Article', headline:'Editor de Imagens Online Grátis — Redimensionar, Comprimir e Converter', author:{name:SITE_NAME,url:SITE_URL}, publisher:{name:SITE_NAME,logo:{url:OG_IMAGE}}, datePublished:'2024-01-01', dateModified:new Date().toISOString().split('T')[0] },
+    { '@context':'https://schema.org','@type':'Article', headline:'Editor de Imagens Online Grátis — Redimensionar, Comprimir e Converter', author:AUTHOR, publisher:{name:SITE_NAME,logo:{url:OG_IMAGE}}, datePublished:'2024-01-01', dateModified:new Date().toISOString().split('T')[0] },
     { '@context':'https://schema.org','@type':'BreadcrumbList', itemListElement:[{position:1,name:'Início',item:SITE_URL},{position:2,name:'Editor de Imagens',item:`${SITE_URL}/editor-imagens`}] },
     { '@context':'https://schema.org','@type':'SoftwareApplication', name:'Editor de Imagens Online', applicationCategory:'UtilitiesApplication', operatingSystem:'Web', offers:{price:'0',priceCurrency:'BRL'}, url:`${SITE_URL}/app9` },
     { '@context':'https://schema.org','@type':'FAQPage', mainEntity:[
@@ -1837,7 +1855,7 @@ seoRouter.get('/editor-imagens', (_req, res) => {
 seoRouter.get('/calculadora-financeira', (_req, res) => {
   setHtmlHeaders(res);
   const schema = [
-    { '@context':'https://schema.org','@type':'Article', headline:'Calculadora Financeira Online — Juros Compostos, Parcelas e Aposentadoria', author:{name:SITE_NAME,url:SITE_URL}, publisher:{name:SITE_NAME,logo:{url:OG_IMAGE}}, datePublished:'2024-01-01', dateModified:new Date().toISOString().split('T')[0] },
+    { '@context':'https://schema.org','@type':'Article', headline:'Calculadora Financeira Online — Juros Compostos, Parcelas e Aposentadoria', author:AUTHOR, publisher:{name:SITE_NAME,logo:{url:OG_IMAGE}}, datePublished:'2024-01-01', dateModified:new Date().toISOString().split('T')[0] },
     { '@context':'https://schema.org','@type':'BreadcrumbList', itemListElement:[{position:1,name:'Início',item:SITE_URL},{position:2,name:'Calculadora Financeira',item:`${SITE_URL}/calculadora-financeira`}] },
     { '@context':'https://schema.org','@type':'SoftwareApplication', name:'Calculadora Financeira Online', applicationCategory:'FinanceApplication', operatingSystem:'Web', offers:{price:'0',priceCurrency:'BRL'}, url:`${SITE_URL}/app10` },
     { '@context':'https://schema.org','@type':'FAQPage', mainEntity:[
