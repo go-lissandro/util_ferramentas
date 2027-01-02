@@ -462,7 +462,7 @@ seoRouter.get('/', (_req, res) => {
 
   const body = `
 <section class="hero-glow">
-<h1 class="fade-up">Ferramentas online <span class="gradient-text">gratuitas</span> para o seu dia a dia</h1>
+<h1 class="fade-up">Ferramentas online <span class="gradient-text">gratuitas</span> para o seu dia a dia <span style="display:block;font-size:.38em;font-weight:600;letter-spacing:0;line-height:1.4;margin-top:.5em;opacity:.75">Util Ferramentas, por ${AUTHOR_NAME}</span></h1>
 <p class="lead fade-up">Baixe vídeos do YouTube e Instagram, converta para MP3, transforme JSON em Excel, encurte links com analytics — tudo em um só lugar, sem instalar nada, sem cadastro obrigatório.</p>
 
 <div class="stats stagger">
@@ -1218,7 +1218,7 @@ seoRouter.get('/sobre', (_req, res) => {
 <nav aria-label="Breadcrumb" class="breadcrumb">
   <a href="/">Início</a><span>›</span><span>Sobre</span>
 </nav>
-<h1>Sobre o Util Ferramentas</h1>
+<h1>Sobre o Util Ferramentas, projeto de ${AUTHOR_NAME}</h1>
 <p class="lead">O Util Ferramentas nasceu da necessidade de ter em um único lugar as ferramentas digitais mais usadas no dia a dia — sem propagandas excessivas, sem redirecionamentos desnecessários e sem complicações.</p>
 
 <h2>Nossa missão</h2>
